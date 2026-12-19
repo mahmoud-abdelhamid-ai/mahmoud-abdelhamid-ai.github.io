@@ -53,7 +53,7 @@ def main():
             errors.append(f'Missing anchor: {link}')
     if parser.canonical != [ORIGIN] or parser.og_url != [ORIGIN]:
         errors.append('Canonical and Open Graph URLs must match the GitHub Pages URL')
-    if (DIST / 'Mahmoud_Abdulhamid.pdf').read_bytes()[:4] != b'%PDF':
+    if (DIST / 'Mahmoud_Abdelhamid_AI_Engineer_Resume.pdf').read_bytes()[:4] != b'%PDF':
         errors.append('CV file is not a valid PDF')
     if not (DIST / '.nojekyll').exists():
         errors.append('Missing .nojekyll marker')

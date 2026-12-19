@@ -22,7 +22,7 @@ Edit the website files in `dist/`, commit, and push to `main`. GitHub Actions va
 | `dist/refinements.css` | Portfolio presentation and responsive styling |
 | `dist/motion.css` | Dark/light palettes, animated network, project explorer, and motion accessibility |
 | `dist/motion.js` | Automatic animations, reveal effects, and reading progress |
-| `dist/Mahmoud_Abdulhamid.pdf` | Downloadable CV |
+| `dist/Mahmoud_Abdelhamid_AI_Engineer_Resume.pdf` | Downloadable CV |
 | `.github/workflows/pages.yml` | Validation and automatic Pages deployment |
 | `scripts/check-site.py` | Local asset, link, translation, and metadata checks |
 
