@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
-ORIGIN = 'https://0xuser100.github.io/'
+ORIGIN = 'https://mahmoud-abdelhamid-ai.github.io/'
 
 
 class SiteParser(HTMLParser):

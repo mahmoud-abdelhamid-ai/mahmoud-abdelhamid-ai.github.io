@@ -1,8 +1,8 @@
 # Mahmoud Abdelhamid — AI Engineer
 
-**Live portfolio:** https://0xuser100.github.io/
+**Live portfolio:** https://mahmoud-abdelhamid-ai.github.io/
 
-[![Validate and deploy portfolio](https://github.com/0Xuser100/0Xuser100.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/0Xuser100/0Xuser100.github.io/actions/workflows/pages.yml)
+[![Validate and deploy portfolio](https://github.com/mahmoud-abdelhamid-ai/mahmoud-abdelhamid-ai.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/mahmoud-abdelhamid-ai/mahmoud-abdelhamid-ai.github.io/actions/workflows/pages.yml)
 
 A responsive, bilingual English/Arabic portfolio with individually designed dark/light themes, a kinetic AI network illustration, an interactive project explorer, project case studies, career experience, project filters, and a downloadable CV.
 
@@ -49,7 +49,7 @@ Push to main → syntax / asset / link checks → Pages artifact → deploy → 
 Pull request → checks only
 ```
 
-Track deployment under [Actions](https://github.com/0Xuser100/0Xuser100.github.io/actions). Manual deployment is available through **Actions → Validate and deploy portfolio → Run workflow**.
+Track deployment under [Actions](https://github.com/mahmoud-abdelhamid-ai/mahmoud-abdelhamid-ai.github.io/actions). Manual deployment is available through **Actions → Validate and deploy portfolio → Run workflow**.
 
 Repository **Settings → Pages → Source** must stay set to **GitHub Actions**. The workflow uses GitHub's built-in token and OIDC; no personal access token or custom deployment secret is needed.
 

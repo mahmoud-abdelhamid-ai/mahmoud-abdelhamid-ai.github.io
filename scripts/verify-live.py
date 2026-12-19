@@ -7,7 +7,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
-BASE = os.environ.get('SITE_URL', 'https://0xuser100.github.io/').rstrip('/') + '/'
+BASE = os.environ.get('SITE_URL', 'https://mahmoud-abdelhamid-ai.github.io/').rstrip('/') + '/'
 TEXT = {'.html', '.js', '.css', '.svg'}
 
 
