@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-ar="محمود عبد الحميد | مهندس ذكاء اصطناعي">Mahmoud Abdelhamid | AI Engineer</title>
+<meta name="description" content="AI engineer working on RAG, multi-agent systems and fine-tuning. Search the CV, inspect real model evaluations and debug an agent trace.">
+<meta property="og:title" content="Mahmoud Abdelhamid | AI Engineer">
+<meta property="og:description" content="RAG, agents and fine-tuning, with real evaluation results you can inspect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahmoud-abdelhamid-ai.github.io/ai/">
+<link rel="canonical" href="https://mahmoud-abdelhamid-ai.github.io/ai/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+document.documentElement.classList.add('js');
+try{document.documentElement.dataset.theme=localStorage.getItem('portfolio-theme')||'dark'}catch{}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=Funnel+Display:wght@500;700&family=Funnel+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="site.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#main" aria-label="Mahmoud Abdelhamid"><span class="mark" aria-hidden="true">m<i>.</i></span><span data-ar="محمود عبد الحميد">Mahmoud Abdelhamid</span></a>
+    <button class="control menu-button" id="menu" type="button" aria-expanded="false" aria-controls="nav" data-ar="القائمة">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#ask" data-ar="اسأل السيرة">Ask the CV</a>
+      <a href="#trace" data-ar="الوكلاء">Agents</a>
+      <a href="#evaluation" data-ar="التقييم">Evaluation</a>
+      <a href="#systems" data-ar="الأعمال">Work</a>
+      <a href="#contact" data-ar="التواصل">Contact</a>
+      <button class="control" id="language" type="button"></button>
+      <button class="control icon" id="theme" type="button">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero" data-accent="mint">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 data-ar="أبني أنظمة LLM، ثم أقيسها.">I build LLM systems, then measure them.</h1>
+        <p data-ar="أنا محمود، مهندس ذكاء اصطناعي أعمل على RAG والوكلاء والضبط الدقيق. أحوّل المستندات والبيانات المبعثرة إلى خدمات مختبرة ومراقَبة تعمل في الإنتاج.">I'm Mahmoud, an AI engineer working on RAG, agents and fine-tuning. I turn messy documents and data into tested, observable services that run in production.</p>
+        <div class="actions">
+          <a class="button" href="#ask" data-ar="اسأل عن عملي">Ask about my work</a>
+          <a class="link" href="Mahmoud_Abdelhamid_AI_Engineer_Resume.pdf" download data-ar="حمّل السيرة الذاتية (PDF)">Download CV (PDF)</a>
+        </div>
+      </div>
+      <div class="systems" role="group" aria-label="What I work on">
+        <button type="button" data-system="retrieval" data-accent="mint" aria-pressed="true"><strong data-ar="الاسترجاع">Retrieval</strong><span data-ar="السؤال يجد أقرب المقاطع إليه بين المتجهات">A question finds its nearest passages in vector space</span></button>
+        <button type="button" data-system="agents" data-accent="amber" aria-pressed="false"><strong data-ar="الوكلاء">Agents</strong><span data-ar="مشرف ينسق وكلاء على قواعد بيانات ومستندات">A supervisor directs agents over databases and docs</span></button>
+        <button type="button" data-system="model" data-accent="sky" aria-pressed="false"><strong data-ar="النماذج">Models</strong><span data-ar="ضبط نموذج صغير ليستشهد أو يمتنع عن الإجابة">Tuning a small model to cite its source or refuse</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="ask" data-accent="mint">
+    <div class="wrap">
+      <div class="case-head">
+        <h2 data-ar="اسأل سيرتي الذاتية. تجيب بمصدر أو ترفض.">Ask my CV. It cites a source or refuses.</h2>
+        <p data-ar="محرك بحث BM25 يعمل الآن داخل متصفحك على 28 حقيقة من سيرتي، بالعربية والإنجليزية. لا يوجد نموذج لغوي هنا: كل إجابة هي إحدى هذه الحقائق كما كُتبت، وإن لم يجد دليلًا كافيًا يمتنع.">A BM25 search engine, running in your browser right now over 28 facts from my CV in English and Arabic. There is no LLM here: every answer is one of those facts, quoted as written, and without enough evidence it refuses.</p>
+      </div>
+      <div class="demo ask">
+        <form id="ask-form">
+          <label for="question" data-ar="سؤالك">Your question</label>
+          <div><input id="question" type="text" maxlength="200" autocomplete="off" dir="auto" required><button class="button" type="submit" data-ar="ابحث">Search</button></div>
+          <div class="segments" id="suggestions"></div>
+        </form>
+        <div class="ask-output">
+          <div><h3 data-ar="ما وجده، مرتبًا">What it found, ranked</h3><ol id="results"></ol></div>
+          <div><h3 data-ar="الإجابة">Answer</h3><div id="answer" role="status"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="trace" data-accent="amber">
+    <div class="wrap">
+      <div class="case-head">
+        <h2 data-ar="هذا السؤال استغرق 116 ثانية. اعثر على السبب.">This question took 116 seconds. Find out why.</h2>
+        <p data-ar="Borsa مساعد من خمسة وكلاء بنيته في ThinkTech ليسأل موظفو الوساطة ثلاث قواعد بيانات بلغة عادية. كان صحيحًا لكنه بطيء ومكلف. هذا مسار تنفيذه، وأنت من يصلحه.">Borsa is a five-agent assistant I built at ThinkTech, so brokerage staff can query three databases in plain language. It was right, but slow and expensive. Here is a trace, and you are on call.</p>
+      </div>
+      <div class="demo tracer">
+        <div class="trace-head"><p id="trace-total"></p><p id="trace-message" role="status"></p><button class="button" id="trace-action" type="button" hidden></button></div>
+        <div id="spans" role="group" aria-label="Trace steps"></div>
+        <p class="note" data-ar="الخطوات وأزمنتها توضيحية. الإجماليان 116 و19 ثانية مقاسان على النظام الحقيقي.">The steps and their lengths are illustrative. The totals, 116 s and 19 s, were measured on the real system.</p>
+      </div>
+      <div class="proof">
+        <p><strong>72/72</strong><span data-ar="سؤالًا أكملها في اختبار الأداء، بتكلفة 0.045 دولار و22.9 ثانية للسؤال">benchmark questions completed, at $0.045 and 22.9 s each</span></p>
+        <p><strong data-ar="3.0 ثوانٍ">3.0 s</strong><span data-ar="للسؤال المتابع المكرر بعد إضافة ذاكرة للمحادثة، بدلًا من 18.3">for a repeat follow-up once I added conversation memory, down from 18.3 s</span></p>
+        <p><strong data-ar="0 من 16">0 of 16</strong><span data-ar="هجوم حقن أوامر ينجح الآن، بعد أن كان ينجح 6">prompt-injection attacks get through now, down from 6</span></p>
+      </div>
+      <p class="stack">Dapr Agents, MCP, Keycloak, Azure Kubernetes Service, ArgoCD, SSE, <span data-ar="479 اختبارًا آليًا">479 automated tests</span></p>
+    </div>
+  </section>
+
+  <section class="case" id="evaluation" data-accent="sky">
+    <div class="wrap">
+      <div class="case-head">
+        <h2 data-ar="25 سؤالًا، وأين أخطأ النموذج">25 questions, and where the model got them wrong</h2>
+        <p data-ar="هذه مخرجات حقيقية من مشروع القانون المدني المصري: نظام RAG على 1,093 مادة يجيب فيه Qwen2.5-3B. اختر فحصًا ثم افتح أي سؤال لتقرأ ما استرجعه النظام وما كتبه النموذج، دون تعديل.">This is real output from my Egyptian Civil Code project, a RAG system over 1,093 articles answered by Qwen2.5-3B. Choose a check, then open any question to read what was retrieved and what the model wrote, unedited.</p>
+      </div>
+      <div class="demo evaluator">
+        <div class="demo-controls"><div class="segments" id="checks" role="group" aria-label="Checks"></div></div>
+        <div class="evaluation-main">
+          <div class="overview"><p id="check-score"></p><p id="check-summary"></p><div id="cells" role="group" aria-label="Questions"></div></div>
+          <div id="detail" aria-live="polite"></div>
+        </div>
+        <p class="note" data-ar="المجموعة صغيرة ومركزة على الأهلية القانونية، والفحوص تطابق النصوص ولا تصدر حكمًا قانونيًا.">The set is small and focused on legal capacity, and the checks compare strings. They are not a legal judgement.</p>
+      </div>
+      <div class="next">
+        <h3 data-ar="لذلك أضبط النموذج الآن">So now I am fine-tuning the model</h3>
+        <p data-ar="النموذج يجد المادة ولا يستشهد بها، فالمشكلة في التوليد لا في الاسترجاع. أدرّب النموذج نفسه بتقنية QLoRA على أمثلة موثقة وأمثلة امتناع، وأشغّله على vLLM. العمل جارٍ ولم أنشر أرقامًا بعد، لأنني لم أقسها بعد.">The article is found but not cited, so the problem is generation, not retrieval. I am training the same model with QLoRA on grounded and refusal examples, and serving it on vLLM. It is in progress, with no numbers published because none are measured yet.</p>
+        <div class="links"><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/egyptian-civil-code-rag" target="_blank" rel="noopener" data-ar="كود RAG والتقرير الكامل">RAG code and full report</a><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/civil-code-llm" target="_blank" rel="noopener" data-ar="كود الضبط الدقيق">Fine-tuning code</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="systems" data-accent="mint">
+    <div class="wrap">
+      <h2 data-ar="أنظمة بنيتها لشركات وعملاء">Systems I built for companies and clients</h2>
+      <article class="system" data-accent="amber">
+        <div><h3>Analysis Gate</h3><p data-ar="محرك يحوّل ملفات المقترضين إلى 15 تحليلًا ائتمانيًا لجهات الإقراض، بالعربية والإنجليزية. عالج في الاختبار 1,073 صفحة بوسيط يقارب 59 ثانية لكل تحليل، وكتبت نحو 90% من الكود.">An engine that turns borrower files into 15 credit analyses for lenders, in Arabic and English. In testing it processed 1,073 pages at a median of about 59 s per analysis. I wrote about 90% of the code.</p><a class="link" href="https://analysisgate.com/en/" target="_blank" rel="noopener" data-ar="زر analysisgate.com">Visit analysisgate.com</a></div>
+        <ol class="chain"><li>PDF, Excel, Word</li><li>Document AI OCR</li><li>OpenAI embeddings</li><li>Qdrant</li><li data-ar="15 تحليلًا">15 analyses</li><li data-ar="Webhook إلى المنصة">Webhook to the platform</li></ol>
+      </article>
+      <article class="system" data-accent="sky">
+        <div><h3>Hakeem AI</h3><p data-ar="مراجعة المطالبات الطبية بوصفات عربية وإنجليزية وبخط اليد. بنيت النموذج الأول ثم خلفية الإنتاج وحدي: 13 نقطة API و169 اختبارًا.">Medical-claim review for Arabic, English and handwritten prescriptions. I built the prototype and then, alone, the production backend: 13 endpoints and 169 tests.</p></div>
+        <ol class="chain"><li data-ar="الوصفة">Prescription</li><li>RabbitMQ</li><li>Gemini OCR</li><li data-ar="تحقق سريري بنموذج لغوي">Clinical LLM check</li><li data-ar="قرار بالقواعد">Rule-based decision</li><li data-ar="المراجع">Human reviewer</li></ol>
+      </article>
+      <article class="system" data-accent="mint">
+        <div><h3>Baseera</h3><p data-ar="بحث عن الشركات يستخدم فيه النموذج الويب ضمن نطاقات محددة، مع إمكانية تبديل مزود البحث والنموذج وتشغيل دفعات متزامنة.">Company research where the model searches the web within set domains, with swappable search and LLM providers and concurrent batches.</p></div>
+        <ol class="chain"><li data-ar="قائمة شركات">Company list</li><li>Cloudflare Workers</li><li>Tavily</li><li>OpenAI Responses</li><li>D1, R2</li><li data-ar="تتبع Langfuse">Langfuse traces</li></ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="projects" data-accent="mint">
+    <div class="wrap">
+      <h2 data-ar="كود يمكنك قراءته">Code you can read</h2>
+      <div class="project-grid even">
+        <article><h3>OrionIntel</h3><p data-ar="منصة RAG يمكن فيها التبديل بين OpenAI وCohere وبين pgvector وQdrant، مع عمال Celery وسجل يمنع التكرار ومراقبة عبر Prometheus وGrafana.">A RAG platform that swaps between OpenAI and Cohere, and pgvector and Qdrant, with Celery workers, an idempotency ledger, and Prometheus and Grafana.</p><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/OrionIntel" target="_blank" rel="noopener" data-ar="كود OrionIntel">OrionIntel code</a></article>
+        <article><h3>Temporal AI Agent</h3><p data-ar="سير عمل يراجع كل عقد في عملية فرعية ويجمع تقرير مخاطر، ثم ينتظر موافقة إنسان أو طلب تعديل.">A durable workflow that reviews each contract in its own child workflow, writes a risk report, then waits for a person to approve or revise it.</p><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/Temporal-ai-agent" target="_blank" rel="noopener" data-ar="كود Temporal">Temporal code</a></article>
+        <article><h3>Telegram Data Analyst</h3><p data-ar="يحوّل ملفات CSV إلى تحليلات ورسوم، ويطلب الموافقة قبل كتابة الملفات أو تنفيذ الأوامر. عليه 554 اختبارًا.">Turns uploaded CSVs into analyses and charts, and asks before writing files or running commands. 554 offline tests.</p><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/telegram-data-analyst-agent" target="_blank" rel="noopener" data-ar="كود المحلل">Analyst code</a></article>
+        <article><h3 data-ar="آلية عمل الأدوية">Mechanism of Action</h3><p data-ar="مشروع التخرج: التنبؤ بآلية عمل الدواء من بيانات التعبير الجيني وحيوية الخلايا، بشبكات عصبية وXGBoost.">My graduation project. It predicts how a drug works from gene-expression and cell-viability data, using neural networks and XGBoost.</p><a class="link" href="https://github.com/mahmoud-abdelhamid-ai/Mechanism-Of-Action-Graduation-Project-" target="_blank" rel="noopener" data-ar="كود مشروع التخرج">Graduation project code</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="background" class="background" data-accent="amber">
+    <div class="wrap">
+      <h2 data-ar="الخلفية">Background</h2>
+      <div class="background-grid">
+        <ol class="roles">
+          <li><time data-ar="يونيو 2025 حتى الآن">Jun 2025 to present</time><b data-ar="مهندس ذكاء اصطناعي، ThinkTech">AI Engineer, ThinkTech</b></li>
+          <li><time data-ar="يوليو 2022 حتى الآن">Jul 2022 to present</time><b data-ar="مهندس ذكاء اصطناعي وتعلم آلي مستقل">Freelance AI and ML engineer</b><span data-ar="Upwork وعملاء مباشرون، من تحديد المطلوب إلى التسليم">Upwork and direct clients, from scoping to handover</span></li>
+          <li><time data-ar="2020 إلى 2024">2020 to 2024</time><b data-ar="بكالوريوس علوم الحاسب، جامعة المنوفية">B.S. Computer Science, Menoufia University</b><span data-ar="المعدل 3.65 من 4.0، السابع على الكلية. متسابق ECPC ثم مدرب">GPA 3.65/4.0, ranked 7th in the college. ECPC competitor, then coach</span></li>
+        </ol>
+        <dl class="skills">
+          <div><dt data-ar="النماذج والوكلاء">LLMs and agents</dt><dd>RAG, MCP, LangChain, LangGraph, Dapr Agents, Deep Agents, OpenAI, Gemini, QLoRA, vLLM, RAGAS</dd></div>
+          <div><dt data-ar="الخلفية والبيانات">Backend and data</dt><dd>Python, SQL, TypeScript, C++, FastAPI, RabbitMQ, Celery, Temporal, PostgreSQL, pgvector, Qdrant, FAISS, Redis, MongoDB</dd></div>
+          <div><dt data-ar="النشر والمراقبة">Delivery and monitoring</dt><dd>Azure, AKS, Docker, Kubernetes, ArgoCD, Cloudflare Workers, pytest, Langfuse, LangSmith, MLflow, OpenTelemetry</dd></div>
+          <div><dt data-ar="تعلم الآلة">Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, XGBoost, NLP, computer vision</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="contact" data-accent="mint">
+  <div class="wrap">
+    <h2 data-ar="تبني نظام LLM يجب أن يعمل فعلًا؟">Building an LLM system that has to work?</h2>
+    <a class="email" href="mailto:mahmoudabdulhamid22@gmail.com">mahmoudabdulhamid22@gmail.com</a>
+    <p data-ar="مقيم في مصر، ومستعد للانتقال.">Based in Egypt, open to relocation.</p>
+    <div class="links">
+      <a class="link" href="https://github.com/mahmoud-abdelhamid-ai" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/mahmoudabdelhamidai/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="Mahmoud_Abdelhamid_AI_Engineer_Resume.pdf" download data-ar="حمّل السيرة الذاتية (PDF)">Download CV (PDF)</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
